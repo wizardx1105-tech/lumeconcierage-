@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Maison & Muse — a modern boutique experience with personal styling and easy appointment booking.">
+<title>Maison & Muse | Boutique Experience</title>
+<style>
+:root{--ink:#24211f;--muted:#77716c;--cream:#f7f4ef;--white:#fff;--wine:#633d4c;--wine2:#815969;--sand:#e9dfd5;--line:#e8e1d9;--sage:#7a8572;--shadow:0 18px 55px #30251c14}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.65 Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.container{width:min(1180px,92%);margin:auto}.announcement{background:var(--wine);color:white;text-align:center;padding:9px 15px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}.header{position:sticky;top:0;z-index:20;background:#f7f4efed;backdrop-filter:blur(14px);border-bottom:1px solid #e8e1d9}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative}.logo{font:600 25px/1 Georgia,serif;letter-spacing:.04em}.logo small{display:block;font:9px/1.5 Arial,sans-serif;letter-spacing:.32em;text-align:center;margin-top:7px;color:var(--wine)}.navlinks{display:flex;gap:28px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#514b47}.navlinks a:hover{color:var(--wine2)}.navright{display:flex;align-items:center;gap:12px}.iconbtn{background:transparent;border:1px solid var(--line);width:40px;height:40px;border-radius:50%;cursor:pointer}.btn{border:1px solid var(--wine);background:var(--wine);color:#fff;padding:14px 22px;letter-spacing:.08em;text-transform:uppercase;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}.btn:hover{background:var(--wine2);border-color:var(--wine2);transform:translateY(-1px)}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.light{background:transparent;color:var(--wine)}.btn.light:hover{background:var(--wine);color:white}.menu{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+.hero{min-height:620px;display:grid;grid-template-columns:1fr 1fr;background:#e8ded4}.hero-copy{padding:90px max(8%,calc((100vw - 1180px)/2));padding-right:7%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--wine);font-weight:700}.hero h1{font:normal clamp(48px,5.6vw,76px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:23px 0 18px;max-width:570px}.hero p{max-width:440px;color:#655d56;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-note{font-size:11px;color:#786f67;margin-top:20px}.hero-photo{min-height:620px;position:relative;background:linear-gradient(145deg,#c9b3a4,#8e7770);overflow:hidden}.hero-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.photo-label{position:absolute;bottom:30px;left:30px;background:#fff;padding:16px 20px;font:italic 17px Georgia,serif}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#fff}.trust div{text-align:center;padding:22px 10px;border-right:1px solid var(--line)}.trust div:last-child{border:0}.trust strong{display:block;font:21px Georgia,serif}.trust span{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.section{padding:92px 0}.section-head{text-align:center;max-width:660px;margin:0 auto 42px}.section-head h2{font:normal clamp(34px,4vw,48px)/1.1 Georgia,serif;margin:13px 0}.section-head p{color:var(--muted);margin:0}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.category{position:relative;min-height:420px;overflow:hidden;background:#ddd}.category img{width:100%;height:420px;object-fit:cover;transition:transform .5s}.category:hover img{transform:scale(1.04)}.category:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#16100e9c)}.cat-copy{position:absolute;z-index:1;bottom:25px;left:25px;color:#fff}.cat-copy small{letter-spacing:.17em;text-transform:uppercase;font-size:9px}.cat-copy h3{font:30px Georgia,serif;margin:5px 0 12px}.textlink{font-size:10px;text-transform:uppercase;letter-spacing:.16em;border-bottom:1px solid currentColor;padding-bottom:5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;background:#eee8e1}.split-img{height:540px;overflow:hidden}.split-img img{width:100%;height:100%;object-fit:cover}.split-copy{padding:65px 9% 65px 0}.split-copy h2{font:normal 48px/1.08 Georgia,serif;margin:16px 0}.split-copy p{color:var(--muted);max-width:470px}.checklist{list-style:none;padding:0;margin:25px 0}.checklist li{padding:9px 0;border-bottom:1px solid #ddd4cc;font-size:13px}.checklist li:before{content:"✦";color:var(--wine);margin-right:12px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{background:#fff;border:1px solid var(--line);padding:28px;min-height:250px}.service .num{font:italic 26px Georgia,serif;color:#b29a8a}.service h3{font:25px Georgia,serif;margin:16px 0 8px}.service p{font-size:13px;color:var(--muted)}.service a{display:inline-block;margin-top:12px;color:var(--wine);font-size:10px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid;cursor:pointer}
+.booking-band{background:var(--wine);color:white;padding:70px 0}.booking-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.booking-inner h2{font:normal 43px/1.1 Georgia,serif;margin:10px 0}.booking-inner p{color:#e5d9dd;max-width:570px}.booking-band .eyebrow{color:#e5cbd5}.booking-band .btn{background:#fff;color:var(--wine);border-color:#fff;white-space:nowrap}
+.testimonials{background:#eee8e1}.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.quote{background:#fff;padding:28px}.stars{color:#9b765e;letter-spacing:.2em}.quote blockquote{font:italic 19px/1.5 Georgia,serif;margin:15px 0 22px}.quote small{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:9px}
+.faq{max-width:800px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;list-style:none;font:21px Georgia,serif}.faq summary:after{content:"+";float:right;color:var(--wine)}.faq details[open] summary:after{content:"−"}.faq p{color:var(--muted);font-size:14px;max-width:700px}
+.newsletter{background:#e6dbd1;padding:65px 0;text-align:center}.newsletter h2{font:38px Georgia,serif;margin:8px}.newsletter p{color:var(--muted)}.signup{display:flex;max-width:480px;margin:22px auto 0}.signup input{flex:1;min-width:0;border:1px solid #d7cbc1;background:#fff;padding:14px}.signup button{border:0;background:var(--wine);color:#fff;padding:0 20px;text-transform:uppercase;font-size:10px;letter-spacing:.1em;cursor:pointer}
+.footer{background:#282321;color:#e8dfd9;padding:55px 0 22px}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:35px}.footer .logo{display:inline-block}.footer p,.footer a{color:#bdb2ab;font-size:12px}.footer h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase}.footerlinks{display:grid;gap:10px}.copyright{border-top:1px solid #514944;margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;color:#9d918a;font-size:10px}
+.chat-launch{position:fixed;right:25px;bottom:25px;z-index:40;border:0;border-radius:40px;background:var(--wine);color:white;padding:15px 21px;box-shadow:0 10px 30px #21121b40;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.04em}.chat-panel{position:fixed;right:24px;bottom:88px;width:min(390px,calc(100vw - 30px));height:min(610px,calc(100vh - 120px));z-index:41;background:white;border:1px solid var(--line);box-shadow:0 20px 70px #241a1c35;display:none;grid-template-rows:auto 1fr auto}.chat-panel.open{display:grid}.chat-head{background:var(--wine);color:white;padding:17px;display:flex;justify-content:space-between;align-items:center}.chat-head small{display:block;color:#e6d7dd;font-size:10px}.chat-head button{background:none;border:0;color:white;font-size:24px;cursor:pointer}.chat-body{padding:17px;overflow:auto;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 14px;font-size:13px;line-height:1.5;background:#f1ede9;border-radius:13px 13px 13px 3px;white-space:pre-wrap}.msg.user{align-self:flex-end;background:var(--wine);color:white;border-radius:13px 13px 3px 13px}.quick{display:flex;flex-wrap:wrap;gap:7px}.quick button{border:1px solid #d9cbd0;background:white;color:var(--wine);border-radius:20px;padding:8px 11px;font-size:11px;cursor:pointer}.chat-form{display:flex;border-top:1px solid var(--line);padding:10px;gap:8px}.chat-form input{flex:1;min-width:0;border:1px solid var(--line);padding:11px 13px;border-radius:30px}.chat-form button{border:0;background:var(--wine);color:#fff;border-radius:50%;width:42px;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:#1b1515a8;z-index:60;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.modalbox{width:min(510px,100%);background:#fff;padding:30px;position:relative;max-height:90vh;overflow:auto}.modalbox h2{font:36px Georgia,serif;margin:5px 0 10px}.close{position:absolute;right:15px;top:12px;background:none;border:0;font-size:25px;cursor:pointer}.booking-form{display:grid;gap:12px;margin-top:20px}.booking-form label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.booking-form input,.booking-form select,.booking-form textarea{display:block;width:100%;padding:12px;border:1px solid var(--line);margin-top:5px;background:#fff}.booking-form .btn{width:100%}.disclaimer{font-size:10px;color:var(--muted);margin-top:12px}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#f7f4ef;flex-direction:column;padding:20px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.navlinks.show{display:flex}.menu{display:block}.hero{grid-template-columns:1fr}.hero-copy{padding:70px 6%}.hero-photo{min-height:460px}.trust{grid-template-columns:repeat(2,1fr)}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}.categories,.services,.quotes{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:0}.split-copy{padding:50px 7%}.booking-inner{display:block}.booking-inner .btn{margin-top:15px}.footergrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.nav{height:68px}.navright .btn{padding:11px 13px;font-size:9px}.hero h1{font-size:52px}.hero-photo{min-height:360px}.section{padding:65px 0}.categories,.services,.quotes{grid-template-columns:1fr}.category,.category img{min-height:360px;height:360px}.split-img{height:360px}.split-copy h2{font-size:39px}.booking-inner h2{font-size:36px}.footergrid{grid-template-columns:1fr 1fr}.footergrid>div:first-child{grid-column:1/-1}.copyright{display:block;line-height:2}.chat-launch{right:14px;bottom:14px}.chat-panel{right:10px;bottom:75px}}
+</style>
+</head>
+<body>
+<div class="announcement">Complimentary styling consultation with selected appointments · Book your visit</div>
+<header class="header"><div class="container nav">
+<a class="logo" href="#">MAISON & MUSE<small>THE BOUTIQUE EDIT</small></a>
+<nav class="navlinks"><a href="#collections" onclick="closeMenu()">Collections</a><a href="#story" onclick="closeMenu()">Our story</a><a href="#services" onclick="closeMenu()">Experiences</a><a href="#reviews" onclick="closeMenu()">Kind words</a><a href="#faq" onclick="closeMenu()">FAQ</a></nav>
+<div class="navright"><button class="iconbtn" onclick="openBooking()" aria-label="Book appointment">♧</button><a class="btn" href="#booking">Book a visit</a></div><button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('show')" aria-label="Menu">☰</button>
+</div></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">A considered approach to personal style</div><h1>Find pieces<br>that feel like you.</h1><p>Discover thoughtful fashion, personal styling and a boutique experience shaped around your individuality. Come in, take your time, and find something wonderful.</p><div class="hero-actions"><a class="btn" href="#collections">Explore the edit</a><button class="btn light" onclick="openBooking()">Book a styling visit ↗</button></div><div class="hero-note">A welcoming space for everyday elegance and special moments.</div></div>
+<div class="hero-photo"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=85" alt="Curated boutique fashion collection"><div class="photo-label">Style, thoughtfully selected.</div></div></section>
+<div class="trust"><div><strong>01</strong><span>Personal attention</span></div><div><strong>02</strong><span>Curated collections</span></div><div><strong>03</strong><span>Thoughtful styling</span></div><div><strong>04</strong><span>Appointments welcome</span></div></div>
+<section class="section" id="collections"><div class="container"><div class="section-head"><div class="eyebrow">The boutique edit</div><h2>Pieces for your point of view.</h2><p>Explore a few of the moods and moments that inspire our collection. Visit us to discover the current in-store edit.</p></div><div class="categories">
+<a class="category" href="#booking"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Contemporary everyday fashion"><div class="cat-copy"><small>The everyday edit</small><h3>Everyday Icons</h3><span class="textlink">Explore the edit ↗</span></div></a>
+<a class="category" href="#booking"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Elegant occasion wear"><div class="cat-copy"><small>Made for moments</small><h3>Occasion Wear</h3><span class="textlink">Find your look ↗</span></div></a>
+<a class="category" href="#booking"><img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=900&q=85" alt="Accessories and finishing touches"><div class="cat-copy"><small>The finishing touch</small><h3>Accessories</h3><span class="textlink">Discover more ↗</span></div></a>
+</div></div></section>
+<section class="split" id="story"><div class="split-img"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Warm and welcoming boutique interior"></div><div class="split-copy"><div class="eyebrow">A little about us</div><h2>Good style is personal. So are we.</h2><p>Maison & Muse is a boutique concept built around the belief that getting dressed should feel joyful, expressive and entirely your own. Our team is here to help you discover pieces that work for your life.</p><ul class="checklist"><li>A relaxed, welcoming shopping experience</li><li>One-to-one styling and wardrobe guidance</li><li>Thoughtfully selected pieces for meaningful moments</li></ul><a class="btn" href="#services">Discover our experiences</a></div></section>
+<section class="section" id="services"><div class="container"><div class="section-head"><div class="eyebrow">More than shopping</div><h2>A visit made around you.</h2><p>Choose an experience and request a time that works for your schedule.</p></div><div class="services">
+<div class="service"><div class="num">01</div><h3>Personal Styling</h3><p>A one-to-one session to explore silhouettes, colours and combinations that express your style.</p><a onclick="chooseService('Personal Styling')">Request a session ↗</a></div>
+<div class="service"><div class="num">02</div><h3>Wardrobe Refresh</h3><p>Bring your ideas and let us help you build versatile outfits for the season ahead.</p><a onclick="chooseService('Wardrobe Refresh')">Request a session ↗</a></div>
+<div class="service"><div class="num">03</div><h3>Occasion Edit</h3><p>Find a considered look for celebrations, events and the moments worth remembering.</p><a onclick="chooseService('Occasion Edit')">Request a session ↗</a></div>
+</div></div></section>
+<section class="booking-band" id="booking"><div class="container booking-inner"><div><div class="eyebrow">Your time, your style</div><h2>Let's make a moment<br>for you.</h2><p>Tell us what you're looking for. Our boutique team will review your request and get back to you to confirm a time.</p></div><button class="btn" onclick="openBooking()">Request an appointment ↗</button></div></section>
+<section class="section testimonials" id="reviews"><div class="container"><div class="section-head"><div class="eyebrow">Kind words</div><h2>A thoughtful experience matters.</h2><p>What our guests say about their styling visits.</p></div><div class="quotes">
+<div class="quote"><div class="stars">★★★★★</div><blockquote>“Such a lovely experience. I felt listened to and found pieces I would never have picked myself.”</blockquote><small>Verified Guest · Personal Styling</small></div>
+<div class="quote"><div class="stars">★★★★★</div><blockquote>“The styling appointment made getting ready for my event feel effortless and fun.”</blockquote><small>Verified Guest · Occasion Edit</small></div>
+<div class="quote"><div class="stars">★★★★★</div><blockquote>“A beautiful edit and genuinely thoughtful service. I'll definitely visit again.”</blockquote><small>Verified Guest · Wardrobe Refresh</small></div>
+</div></div></section>
+<section class="section" id="faq"><div class="container"><div class="section-head"><div class="eyebrow">A few helpful details</div><h2>Good to know.</h2></div><div class="faq">
+<details><summary>Do I need an appointment to shop?</summary><p>Walk-ins are welcome, subject to availability. Appointments are recommended for dedicated styling sessions.</p></details>
+<details><summary>How long is a styling appointment?</summary><p>A typical styling session is planned for around 45–60 minutes.</p></details>
+<details><summary>Can I change or cancel my appointment?</summary><p>Yes. Contact the boutique directly to request a change.</p></details>
+<details><summary>Is my appointment confirmed immediately?</summary><p>Your request is saved directly to our booking system, and our boutique team will follow up to confirm your slot.</p></details>
+</div></div></section>
+<section class="newsletter"><div class="container"><div class="eyebrow">Notes from the boutique</div><h2>A little inspiration, occasionally.</h2><p>Join our mailing list for new arrivals, styling notes and boutique updates.</p><form class="signup" onsubmit="newsletter(event)"><input type="email" id="newsEmail" required placeholder="Your email address" aria-label="Email address"><button type="submit">Sign me up</button></form><div id="newsMsg" class="disclaimer"></div></div></section>
+</main>
+<footer class="footer"><div class="container"><div class="footergrid">
+<div><a class="logo" href="#">MAISON & MUSE<small style="color:#c8b2bb">THE BOUTIQUE EDIT</small></a><p>A modern boutique experience powered by LumeConcierge.</p></div>
+<div><h4>Explore</h4><div class="footerlinks"><a href="#collections">Collections</a><a href="#story">Our story</a><a href="#services">Experiences</a></div></div>
+<div><h4>Help</h4><div class="footerlinks"><a href="#faq">FAQs</a><a href="#booking">Appointments</a><a href="#booking">Contact</a></div></div>
+<div><h4>Visit</h4><p>Store address and opening hours.</p><p>Mon–Sat · 10am–6pm</p></div>
+</div><div class="copyright"><span>© 2026 Maison & Muse</span><span>Powered by LumeConcierge</span></div></div></footer>
+<button class="chat-launch" onclick="toggleChat()">✦ Ask our style assistant</button>
+<div class="chat-panel" id="chatPanel"><div class="chat-head"><div><strong>Maison & Muse Assistant</strong><small>Booking & boutique information</small></div><button onclick="toggleChat(false)" aria-label="Close assistant">×</button></div><div class="chat-body" id="chatBody"><div class="msg">Hello and welcome to Maison & Muse. I can help you explore our services or request a styling appointment. What would you like to do?</div><div class="quick"><button onclick="quickAsk('I want to book a styling appointment')">Book an appointment</button><button onclick="quickAsk('What services do you offer?')">Explore services</button><button onclick="quickAsk('What are your opening hours?')">Opening hours</button></div></div><form class="chat-form" onsubmit="sendChat(event)"><input id="chatInput" placeholder="Ask me anything..." autocomplete="off"><button aria-label="Send">➤</button></form></div>
+<div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><button class="close" onclick="closeBooking()" aria-label="Close">×</button><div class="eyebrow">Appointment request</div><h2 id="modalTitle">Let's plan your visit.</h2><p style="color:var(--muted);font-size:13px">Share a few details and the boutique team will follow up to confirm availability.</p><form class="booking-form" onsubmit="submitBooking(event)">
+<label>Your name<input id="bookName" required placeholder="Full name"></label>
+<label>Email address<input id="bookEmail" type="email" required placeholder="you@example.com"></label>
+<label>What would you like?<select id="bookService"><option>Personal Styling</option><option>Wardrobe Refresh</option><option>Occasion Edit</option><option>General Shopping Visit</option></select></label>
+<label>Preferred date<input id="bookDate" type="date" required></label>
+<label>Preferred time<select id="bookTime" required><option value="">Choose a time</option><option>10:00 AM</option><option>11:30 AM</option><option>1:00 PM</option><option>2:30 PM</option><option>4:00 PM</option></select></label>
+<label>Anything we should know? <textarea id="bookNotes" rows="2" placeholder="Optional"></textarea></label>
+<button class="btn" id="bookSubmitBtn" type="submit">Send appointment request</button></form></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDgkkQycURJlFKV7o9zo67YRV4rcEN8dxU",
+  authDomain: "lumeconcierage.firebaseapp.com",
+  projectId: "lumeconcierage",
+  storageBucket: "lumeconcierage.firebasestorage.app",
+  messagingSenderId: "574012119424",
+  appId: "1:574012119424:web:92e8b82dd4335f9d4fc965"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const panel = document.getElementById('chatPanel');
+const body = document.getElementById('chatBody');
+const modal = document.getElementById('bookingModal');
+
+window.closeMenu = () => document.querySelector('.navlinks').classList.remove('show');
+window.toggleChat = (force) => panel.classList.toggle('open', force === undefined ? !panel.classList.contains('open') : force);
+
+function addMsg(t, who = 'bot') {
+  const d = document.createElement('div');
+  d.className = 'msg' + (who === 'user' ? ' user' : '');
+  d.textContent = t;
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+
+window.quickAsk = (t) => { addMsg(t, 'user'); answer(t); };
+
+window.sendChat = (e) => {
+  e.preventDefault();
+  const i = document.getElementById('chatInput'), t = i.value.trim();
+  if (!t) return;
+  i.value = '';
+  addMsg(t, 'user');
+  answer(t);
+};
+
+function answer(t) {
+  const s = t.toLowerCase();
+  setTimeout(() => {
+    if (s.includes('book') || s.includes('appointment') || s.includes('styling')) {
+      addMsg('Of course. You can request Personal Styling, Wardrobe Refresh or an Occasion Edit. I can open the appointment form for you.');
+      const q = document.createElement('div');
+      q.className = 'quick';
+      q.innerHTML = '<button onclick="openBooking()">Open appointment form</button>';
+      body.appendChild(q);
+      body.scrollTop = body.scrollHeight;
+    } else if (s.includes('service')) {
+      addMsg('We offer Personal Styling, Wardrobe Refresh and Occasion Edit sessions. Each service can be requested through our appointment form.');
+    } else if (s.includes('hour') || s.includes('open')) {
+      addMsg('Our boutique hours are Monday to Saturday, 10:00 AM–6:00 PM.');
+    } else if (s.includes('cancel') || s.includes('change')) {
+      addMsg('Please contact the boutique directly to change or cancel your appointment.');
+    } else {
+      addMsg('I can help with appointment requests, boutique services and opening hours. Try “I want to book an appointment”.');
+    }
+  }, 350);
+}
+
+window.openBooking = () => {
+  modal.classList.add('open');
+  window.toggleChat(false);
+  const min = new Date();
+  min.setMinutes(min.getMinutes() - min.getTimezoneOffset());
+  document.getElementById('bookDate').min = min.toISOString().slice(0, 10);
+};
+
+window.closeBooking = () => modal.classList.remove('open');
+
+window.chooseService = (s) => {
+  document.getElementById('bookService').value = s;
+  window.openBooking();
+};
+
+window.submitBooking = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('bookSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving request...';
+
+  const booking = {
+    name: document.getElementById('bookName').value.trim(),
+    email: document.getElementById('bookEmail').value.trim(),
+    service: document.getElementById('bookService').value,
+    date: document.getElementById('bookDate').value,
+    time: document.getElementById('bookTime').value,
+    notes: document.getElementById('bookNotes').value.trim(),
+    status: 'pending',
+    createdAt: serverTimestamp()
+  };
+
+  try {
+    await addDoc(collection(db, "appointments"), booking);
+    e.target.reset();
+    window.closeBooking();
+    window.toggleChat(true);
+    addMsg(`Thank you, ${booking.name}! Your request for ${booking.service} on ${booking.date} at ${booking.time} has been saved. Our team will email you at ${booking.email} to confirm.`);
+  } catch (err) {
+    console.error(err);
+    alert('Could not save your booking right now. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send appointment request';
+  }
+};
+
+window.newsletter = async (e) => {
+  e.preventDefault();
+  const emailInput = document.getElementById('newsEmail');
+  const msg = document.getElementById('newsMsg');
+  const email = emailInput.value.trim();
+  msg.textContent = 'Subscribing...';
+  try {
+    await addDoc(collection(db, "newsletter"), { email, createdAt: serverTimestamp() });
+    msg.textContent = 'Thanks for subscribing! You are on the list.';
+    emailInput.value = '';
+  } catch (err) {
+    console.error(err);
+    msg.textContent = 'Something went wrong. Please try again.';
+  }
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { window.closeBooking(); window.toggleChat(false); }
+});
+</script>
+</body>
+</html>
