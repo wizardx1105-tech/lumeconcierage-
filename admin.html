@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Maison & Muse</title>
+<style>
+:root{--ink:#24211f;--muted:#77716c;--cream:#f7f4ef;--white:#fff;--wine:#633d4c;--wine2:#815969;--line:#e8e1d9;--green:#2f6b4f;--greenbg:#e8f3ee;--amber:#8a5a18;--amberbg:#fbf3e4;--red:#9b2c2c;--redbg:#fdecec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.55 Inter,Arial,sans-serif}
+button,input{font:inherit}
+.topbar{background:var(--wine);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
+.brand{font:600 19px/1.1 Georgia,serif;letter-spacing:.03em}
+.brand small{display:block;font:9px/1.4 Arial,sans-serif;letter-spacing:.26em;color:#e5cbd5;margin-top:3px;text-transform:uppercase}
+.logout-btn{background:transparent;border:1px solid #d5bcc5;color:#fff;padding:8px 14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:none}
+.wrap{width:min(1080px,92%);margin:28px auto 60px}
+.login-card{max-width:410px;margin:70px auto;background:#fff;border:1px solid var(--line);padding:32px}
+.login-card h1{font:normal 30px Georgia,serif;margin:6px 0 8px}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);font-weight:700}
+.field{margin-top:14px}
+.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+.field input{width:100%;padding:12px;border:1px solid var(--line);background:#fff}
+.btn{border:1px solid var(--wine);background:var(--wine);color:#fff;padding:12px 18px;letter-spacing:.08em;text-transform:uppercase;font-size:11px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--wine2);border-color:var(--wine2)}
+.btn.full{width:100%;margin-top:18px}
+.err{color:var(--red);font-size:12px;margin-top:10px;min-height:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);padding:18px}
+.stat span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stat strong{display:block;font:28px Georgia,serif;margin-top:4px;color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+.tab.active{background:var(--wine);border-color:var(--wine);color:#fff}
+.list{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);padding:20px;display:grid;gap:12px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.card h3{margin:0;font:22px Georgia,serif}
+.meta{color:var(--muted);font-size:13px}
+.badge{padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:20px}
+.badge.pending{background:var(--amberbg);color:var(--amber)}
+.badge.confirmed{background:var(--greenbg);color:var(--green)}
+.badge.cancelled{background:var(--redbg);color:var(--red)}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--cream);padding:12px;font-size:13px}
+.details small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.notes{font-size:13px;color:#4f4944;border-left:2px solid var(--wine);padding-left:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.act{border:1px solid var(--line);background:#fff;padding:8px 13px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;cursor:pointer}
+.act.confirm{border-color:var(--green);color:var(--green)}
+.act.confirm:hover{background:var(--green);color:#fff}
+.act.cancel{border-color:var(--amber);color:var(--amber)}
+.act.cancel:hover{background:var(--amber);color:#fff}
+.act.delete{border-color:var(--red);color:var(--red);margin-left:auto}
+.act.delete:hover{background:var(--red);color:#fff}
+.empty{background:#fff;border:1px solid var(--line);padding:40px 20px;text-align:center;color:var(--muted)}
+.sub-row{background:#fff;border:1px solid var(--line);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#dashboardView{display:none}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:1fr}.act.delete{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MAISON & MUSE<small>LumeConcierge Admin</small></div>
+  <button class="logout-btn" id="logoutBtn" onclick="logout()">Sign out</button>
+</header>
+
+<main class="wrap">
+  <section class="login-card" id="loginView">
+    <div class="eyebrow">Boutique Staff Portal</div>
+    <h1>Admin Sign In</h1>
+    <p style="color:var(--muted);font-size:13px;margin:0">Sign in to manage appointment requests and newsletter subscribers.</p>
+    <form onsubmit="login(event)">
+      <div class="field"><label>Email</label><input id="email" type="email" required placeholder="admin@boutique.com"></div>
+      <div class="field"><label>Password</label><input id="password" type="password" required placeholder="••••••••"></div>
+      <button class="btn full" id="loginBtn" type="submit">Sign In</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+  </section>
+
+  <section id="dashboardView">
+    <div class="stats">
+      <div class="stat"><span>Total Bookings</span><strong id="statTotal">0</strong></div>
+      <div class="stat"><span>Pending</span><strong id="statPending">0</strong></div>
+      <div class="stat"><span>Confirmed</span><strong id="statConfirmed">0</strong></div>
+      <div class="stat"><span>Subscribers</span><strong id="statSubs">0</strong></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="setTab('all', this)">All Bookings</button>
+      <button class="tab" onclick="setTab('pending', this)">Pending</button>
+      <button class="tab" onclick="setTab('confirmed', this)">Confirmed</button>
+      <button class="tab" onclick="setTab('cancelled', this)">Cancelled</button>
+      <button class="tab" onclick="setTab('newsletter', this)">Newsletter</button>
+    </div>
+
+    <div class="list" id="contentList">
+      <div class="empty">Loading live data...</div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDgkkQycURJlFKV7o9zo67YRV4rcEN8dxU",
+  authDomain: "lumeconcierage.firebaseapp.com",
+  projectId: "lumeconcierage",
+  storageBucket: "lumeconcierage.firebasestorage.app",
+  messagingSenderId: "574012119424",
+  appId: "1:574012119424:web:92e8b82dd4335f9d4fc965"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let appointments = [];
+let subscribers = [];
+let currentTab = 'all';
+let unsubAppts = null;
+let unsubSubs = null;
+
+const esc = (s = '') => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+window.login = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById('loginErr');
+  const btn = document.getElementById('loginBtn');
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+  try {
+    await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('password').value);
+  } catch (err) {
+    errEl.textContent = 'Invalid email or password.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+  }
+};
+
+window.logout = () => signOut(auth);
+
+window.setTab = (tab, el) => {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+};
+
+window.setStatus = async (id, status) => {
+  try {
+    await updateDoc(doc(db, 'appointments', id), { status });
+  } catch (err) {
+    alert('Could not update status: ' + err.message);
+  }
+};
+
+window.removeItem = async (col, id) => {
+  if (!confirm('Delete this record permanently?')) return;
+  try {
+    await deleteDoc(doc(db, col, id));
+  } catch (err) {
+    alert('Could not delete: ' + err.message);
+  }
+};
+
+function render() {
+  document.getElementById('statTotal').textContent = appointments.length;
+  document.getElementById('statPending').textContent = appointments.filter(a => (a.status || 'pending') === 'pending').length;
+  document.getElementById('statConfirmed').textContent = appointments.filter(a => a.status === 'confirmed').length;
+  document.getElementById('statSubs').textContent = subscribers.length;
+
+  const list = document.getElementById('contentList');
+
+  if (currentTab === 'newsletter') {
+    if (!subscribers.length) {
+      list.innerHTML = '<div class="empty">No newsletter subscribers yet.</div>';
+      return;
+    }
+    list.innerHTML = subscribers.map(s => `
+      <div class="sub-row">
+        <div><strong>${esc(s.email)}</strong><div class="meta">${s.createdAt?.toDate ? s.createdAt.toDate().toLocaleString() : 'Just now'}</div></div>
+        <button class="act delete" onclick="removeItem('newsletter','${s.id}')">Delete</button>
+      </div>
+    `).join('');
+    return;
+  }
+
+  const filtered = currentTab === 'all'
+    ? appointments
+    : appointments.filter(a => (a.status || 'pending') === currentTab);
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty">No ${currentTab === 'all' ? '' : currentTab + ' '}appointments found.</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(a => {
+    const status = a.status || 'pending';
+    return `
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <h3>${esc(a.name)}</h3>
+            <div class="meta"><a href="mailto:${esc(a.email)}" style="color:var(--wine)">${esc(a.email)}</a></div>
+          </div>
+          <span class="badge ${esc(status)}">${esc(status)}</span>
+        </div>
+        <div class="details">
+          <div><small>Service</small><strong>${esc(a.service)}</strong></div>
+          <div><small>Date</small><strong>${esc(a.date)}</strong></div>
+          <div><small>Time</small><strong>${esc(a.time)}</strong></div>
+        </div>
+        ${a.notes ? `<div class="notes">${esc(a.notes)}</div>` : ''}
+        <div class="actions">
+          ${status !== 'confirmed' ? `<button class="act confirm" onclick="setStatus('${a.id}','confirmed')">Confirm</button>` : ''}
+          ${status !== 'cancelled' ? `<button class="act cancel" onclick="setStatus('${a.id}','cancelled')">Cancel</button>` : ''}
+          <button class="act delete" onclick="removeItem('appointments','${a.id}')">Delete</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+onAuthStateChanged(auth, (user) => {
+  if (unsubAppts) { unsubAppts(); unsubAppts = null; }
+  if (unsubSubs) { unsubSubs(); unsubSubs = null; }
+
+  if (user) {
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('dashboardView').style.display = 'block';
+    document.getElementById('logoutBtn').style.display = 'inline-block';
+
+    unsubAppts = onSnapshot(query(collection(db, 'appointments'), orderBy('createdAt', 'desc')), snap => {
+      appointments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      render();
+    });
+
+    unsubSubs = onSnapshot(query(collection(db, 'newsletter'), orderBy('createdAt', 'desc')), snap => {
+      subscribers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      render();
+    });
+  } else {
+    document.getElementById('loginView').style.display = 'block';
+    document.getElementById('dashboardView').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
